@@ -187,7 +187,12 @@ fun SvenskaApp(speak:(String)->Unit, prefs: android.content.SharedPreferences) {
     var category by remember { mutableStateOf("Wszystkie") }
     var cardIndex by remember { mutableIntStateOf(0) }
     var revealed by remember { mutableStateOf(false) }
-    var knownIds by remember { mutableStateOf(prefs.getStringSet<String>("known", emptySet<String>())!!.toSet()) }
+    var knownIds by remember {
+    mutableStateOf(
+        prefs.getStringSet("known", mutableSetOf<String>())
+            ?.toSet() ?: emptySet()
+    )
+    }
     var xp by remember { mutableIntStateOf(prefs.getInt("xp", 0)) }
     var streak by remember { mutableIntStateOf(prefs.getInt("streak", 0)) }
     var lastDay by remember { mutableStateOf(prefs.getString("last_day", "") ?: "") }
