@@ -187,7 +187,7 @@ fun SvenskaApp(speak:(String)->Unit, prefs: android.content.SharedPreferences) {
     var category by remember { mutableStateOf("Wszystkie") }
     var cardIndex by remember { mutableIntStateOf(0) }
     var revealed by remember { mutableStateOf(false) }
-    var knownIds by remember { mutableStateOf(prefs.getStringSet("known", emptySet())!!.toSet()) }
+    var knownIds by remember { mutableStateOf(prefs.getStringSet<String>("known", emptySet<String>())!!.toSet()) }
     var xp by remember { mutableIntStateOf(prefs.getInt("xp", 0)) }
     var streak by remember { mutableIntStateOf(prefs.getInt("streak", 0)) }
     var lastDay by remember { mutableStateOf(prefs.getString("last_day", "") ?: "") }
@@ -216,7 +216,7 @@ fun SvenskaApp(speak:(String)->Unit, prefs: android.content.SharedPreferences) {
         }
     }
     fun markKnown() {
-        knownIds = knownIds + cardId
+        knownIds = knownIds + cardId.toString()
         prefs.edit().putStringSet("known", knownIds).putLong("due_$cardId", System.currentTimeMillis()+3L*86400000L).apply()
         award(10)
         cardIndex = (cardIndex + 1) % filtered.size.coerceAtLeast(1)
@@ -327,8 +327,8 @@ fun SvenskaApp(speak:(String)->Unit, prefs: android.content.SharedPreferences) {
                     val achievements = listOf(
                         Triple("🌱 Pierwsze kroki","Opanuj 5 fiszek",knownIds.size>=5),
                         Triple("🧰 Technik","Opanuj 20 fiszek",knownIds.size>=20),
-                        Triple("📐 Ścisły umysł","Opanuj 10 terminów nauk ścisłych",deck.withIndex().count{it.value.group=="Ścisłe" && knownIds.contains(it.index)}>=10),
-                        Triple("🏗️ Inżynier","Opanuj 20 terminów technicznych",deck.withIndex().count{it.value.group=="Inżynieria" && knownIds.contains(it.index)}>=20),
+                        Triple("📐 Ścisły umysł","Opanuj 10 terminów nauk ścisłych",deck.withIndex().count{it.value.group=="Ścisłe" && knownIds.contains(it.index.toString())}>=10),
+                        Triple("🏗️ Inżynier","Opanuj 20 terminów technicznych",deck.withIndex().count{it.value.group=="Inżynieria" && knownIds.contains(it.index.toString())}>=20),
                         Triple("🔥 Tydzień regularności","Ucz się 7 dni z rzędu",streak>=7),
                         Triple("👑 Kolekcjoner","Opanuj wszystkie fiszki",knownIds.size>=deck.size)
                     )
